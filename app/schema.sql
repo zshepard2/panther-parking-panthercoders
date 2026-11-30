@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS lot;
+DROP TABLE IF EXISTS vehicle; DROP TABLE IF EXISTS lot;
 DROP TABLE IF EXISTS user;
 
 CREATE TABLE user (
@@ -21,3 +21,13 @@ INSERT INTO lot (name, zone, capacity, occupied) VALUES
     ('Lot 1 - Memorial Student Center', 'Student', 220, 40),
     ('Lot 7 - Harrington Science',      'Student', 150, 120),
     ('Lot 12 - Admin Building',         'Faculty/Staff', 80, 80);
+
+CREATE TABLE IF NOT EXISTS vehicle (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    plate TEXT NOT NULL UNIQUE,
+    make TEXT NOT NULL,
+    model TEXT NOT NULL,
+    color TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES user(id)
+);
