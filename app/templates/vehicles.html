@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>My Vehicles</h1>
+
+<table>
+    <tr>
+        <th>Plate</th>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Color</th>
+    </tr>
+
+    {% for vehicle in vehicles %}
+    <tr>
+        <td>{{ vehicle.plate }}</td>
+        <td>{{ vehicle.make }}</td>
+        <td>{{ vehicle.model }}</td>
+        <td>{{ vehicle.color }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Register a vehicle</h2>
+
+<form method="post">
+    <label>License plate</label>
+    <input name="plate" required>
+
+    <label>Make</label>
+    <input name="make" required>
+
+    <label>Model</label>
+    <input name="model" required>
+
+    <label>Color</label>
+    <input name="color" required>
+
+    <button type="submit">Register vehicle</button>
+</form>
+{% endblock %}
