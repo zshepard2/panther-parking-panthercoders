@@ -1,0 +1,28 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>Manage Parking Permits</h1>
+
+<table>
+<tr>
+<th>Vehicle</th>
+<th>Status</th>
+<th>Decision</th>
+</tr>
+
+{% for permit in permits %}
+<tr>
+<td>{{ permit.plate }}</td>
+<td>{{ permit.status }}</td>
+<td>
+<form method="post" action="{{ url_for('permits.decision', permit_id=permit.id) }}">
+<button name="status" value="Approved">Approve</button>
+<button name="status" value="Rejected">Reject</button>
+</form>
+</td>
+</tr>
+{% else %}
+<tr><td colspan="3">No pending applications</td></tr>
+{% endfor %}
+</table>
+
+{% endblock %}
