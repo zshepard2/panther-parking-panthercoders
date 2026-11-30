@@ -1,9 +1,11 @@
 # Panther Parking
 
-COMP 3322 Software Engineering, Fall 2026. Team: **<team name>**
+COMP 3322 Software Engineering, Fall 2026. 
+Team: **PANTHERCODERS**
 
 | Member | GitHub username | Story I own |
-| --- | --- | --- |
+| --- | ---| ---|
+| Zakavion Shepard (TEAM LEADER)| zshepard2| Story 2 and Story 6 |
 | | | |
 | | | |
 | | | |
@@ -78,3 +80,76 @@ Read `docs/architecture.md` before adding code. The starter has two worked examp
 
 The official tutorial builds an app with the same structure as this one in about two hours:
 https://flask.palletsprojects.com/en/stable/tutorial/
+
+Project Overview
+
+Panther Parking is a web-based parking management application developed for COMP 3322 Software Engineering at Prairie View A&M University.
+
+Individual Contributions
+
+Zakavion Shepard – Team Leader
+
+Story 2 – Vehicle Registration
+
+Register and display vehicles.
+Validate license plates.
+Prevent duplicate registrations.
+Require user authentication.
+Story 6 – Manage Parking Lots
+
+Create and update parking lots.
+Manage parking capacity and occupancy.
+Prevent duplicate parking lot names.
+Restrict management access to administrators.
+Technologies Used
+
+Python
+Flask
+SQLite
+HTML and CSS
+Git and GitHub
+pytest
+GitHub Actions
+Testing Results
+
+Test Category
+
+Results
+
+User Authentication
+
+4/4 Passed
+
+Parking Lot Availability
+
+4/4 Passed
+
+Vehicle Registration
+
+4/4 Passed
+
+Parking Lot Management
+
+4/4 Passed
+
+Total
+
+16/16 Passed
+
+Manual browser testing was also completed successfully.
+
+Pull Requests
+
+PR #2 – Vehicle Registration
+PR #4 – Manage Parking Lots
+Both pull requests received instructor approval to proceed, passed GitHub checks, and were merged into the main branch.
+
+AI Usage
+
+Claude and ChatGPT assisted with code generation, debugging, automated testing, and documentation. I implemented the changes locally, executed tests, verified functionality in the browser, and managed the GitHub workflow.
+
+Project Status
+
+Stories 2 and 6 are implemented, tested, and merged into the main branch. All 16 automated tests passed. Both features are ready for classroom demonstration.
+
+
