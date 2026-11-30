@@ -13,3 +13,13 @@ def list_permits(user_id):
 
 def list_vehicles(user_id):
     return vehicle_repository.list_by_user(user_id)
+
+def list_pending():
+ return permit_repository.list_pending()
+
+
+def decide_permit(permit_id, status):
+ if status not in ("Approved", "Rejected"):
+  raise PermitError("Invalid permit status")
+ if not permit_repository.update_status(permit_id, status):
+  raise PermitError("Permit not found or already decided")

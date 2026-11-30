@@ -153,3 +153,46 @@ Project Status
 Stories 2 and 6 are implemented, tested, and merged into the main branch. All 16 automated tests passed. Both features are ready for classroom demonstration.
 
 
+
+## Latest Project Update - November 30, 2026
+
+### Completed User Stories
+
+- Story 2: Vehicle Registration
+- Story 3: Apply for Parking Permits
+- Story 4: Approve or Reject Parking Permits
+- Story 6: Manage Parking Lots
+
+### Updated Automated Testing Results
+
+| Feature | Tests Passed |
+|---|---|
+| Authentication | 4/4 |
+| Parking Availability | 4/4 |
+| Vehicle Registration | 4/4 |
+| Permit Applications | 5/5 |
+| Permit Approval | 5/5 |
+| Parking Lot Management | 4/4 |
+| Total | 26/26 |
+
+All 26 automated tests passed locally.
+
+### Manual Testing
+
+Successfully demonstrated vehicle registration, permit submission, administrator approval, and the updated permit status in the student account.
+
+### Pull Requests
+
+- PR #2: Vehicle Registration
+- PR #4: Manage Parking Lots
+- PR #7: Apply for Parking Permits
+- PR #9: Approve Parking Permits
+
+### Current Status
+
+All four required user stories are implemented and tested. Story 4 is awaiting instructor approval. The change request is awaiting clarification from the instructor.
+
+### AI Disclosure
+
+ChatGPT assisted with implementation, automated tests, debugging, and documentation for Stories 3 and 4. I executed the commands and verified the results locally.
+
