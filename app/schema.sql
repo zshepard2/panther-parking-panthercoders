@@ -31,3 +31,12 @@ CREATE TABLE IF NOT EXISTS vehicle (
     color TEXT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES user(id)
 );
+
+CREATE TABLE IF NOT EXISTS permit (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+vehicle_id INTEGER NOT NULL,
+user_id INTEGER NOT NULL,
+status TEXT NOT NULL DEFAULT 'Pending',
+FOREIGN KEY (vehicle_id) REFERENCES vehicle(id),
+FOREIGN KEY (user_id) REFERENCES user(id)
+);
