@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Manage Parking Lots</h1>
+
+<h2>Add Parking Lot</h2>
+
+<form method="post">
+<label>Lot Name</label>
+<input name="name" required>
+
+<label>Zone</label>
+<input name="zone" required>
+
+<label>Capacity</label>
+<input name="capacity" type="number" required>
+
+<label>Occupied</label>
+<input name="occupied" type="number" required>
+
+<button type="submit">Create Parking Lot</button>
+</form>
+
+<h2>Existing Parking Lots</h2>
+
+{% for lot in lots %}
+<form method="post" action="{{ url_for('lots.edit', lot_id=lot.id) }}">
+
+<input name="name" value="{{ lot.name }}" required>
+<input name="zone" value="{{ lot.zone }}" required>
+<input name="capacity" type="number" value="{{ lot.capacity }}" required>
+<input name="occupied" type="number" value="{{ lot.occupied }}" required>
+
+<button type="submit">Update Lot</button>
+</form>
+<hr>
+{% endfor %}
+
+{% endblock %}

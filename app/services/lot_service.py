@@ -1,3 +1,4 @@
+from sqlite3 import IntegrityError
 """Business rules for parking lots."""
 from ..repositories import lot_repository
 
@@ -22,3 +23,40 @@ def lots_with_status():
         lot["status"] = status_for(lot["capacity"], lot["occupied"])
         lot["available"] = max(lot["capacity"] - lot["occupied"], 0)
     return lots
+
+
+class LotError(Exception):
+    pass
+
+
+def validate_lot(name, zone, capacity, occupied):
+    if not name or not zone:
+        raise LotError("All fields are required")
+    try:
+        capacity = int(capacity)
+        occupied = int(occupied)
+    except (ValueError, TypeError):
+        raise LotError("Invalid capacity or occupancy")
+    if capacity <= 0:
+        raise LotError("Invalid capacity")
+    if occupied < 0 or occupied > capacity:
+        raise LotError("Invalid occupancy")
+    return capacity, occupied
+
+
+def create_lot(name, zone, capacity, occupied):
+    capacity, occupied = validate_lot(name, zone, capacity, occupied)
+    try:
+        lot_repository.create_lot(name, zone, capacity, occupied)
+    except IntegrityError:
+        raise LotError("Parking lot name already exists")
+
+
+def update_lot(lot_id, name, zone, capacity, occupied):
+    capacity, occupied = validate_lot(name, zone, capacity, occupied)
+    try:
+        updated = lot_repository.update_lot(lot_id, name, zone, capacity, occupied)
+    except IntegrityError:
+        raise LotError("Parking lot name already exists")
+    if not updated:
+        raise LotError("Parking lot not found")
