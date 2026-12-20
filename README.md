@@ -1,198 +1,220 @@
-# Panther Parking
+# Panther Parking System
 
-COMP 3322 Software Engineering, Fall 2026. 
-Team: **PANTHERCODERS**
+**Prairie View A&M University | COMP 3322 – Software Engineering | Fall 2026**
 
-| Member | GitHub username | Story I own |
-| --- | ---| ---|
-| Zakavion Shepard (TEAM LEADER)| zshepard2| Story 2 and Story 6 |
-| | | |
-| | | |
-| | | |
-| | | |
+## Project Overview
 
-## Set up your team repo (week 0, one member does steps 1-3)
+Panther Parking is a full-stack campus parking management web application developed to simplify vehicle registration, parking permit applications, parking availability, and administrative parking operations.
 
-1. On the starter template page, click **Use this template -> Create a new repository**.
-   Do **not** fork. Name it `panther-parking-<team-name>`, set it to **Public**.
-2. **Settings -> Collaborators**: add your teammates and the instructor.
-3. **Settings -> Branches -> Add rule** for `main`:
-   - Require a pull request before merging, with **1 approval**
-   - Require status checks to pass: **`test`** (it appears after CI has run once)
-   - Do not allow bypassing the above settings (applies to admins too)
-4. **Everyone**: clone, branch, add your row to the team table above, open a PR,
-   get it reviewed, merge. That is your first PR.
+The system provides separate student and administrator interfaces with role-based functionality.
 
-Then enter the four required stories as Issues using the *User story* template.
+## Application Features
 
-Submit the repo link on Canvas.
+- User registration and authentication
+- Student parking dashboard
+- Administrator dashboard
+- Vehicle registration and license plate validation
+- Parking permit applications
+- Administrative permit approval and rejection
+- Parking lot availability and occupancy tracking
+- Parking lot capacity management
+- Role-based access restrictions
 
-## Run it locally
+## Technologies Used
 
-Requires Python 3.12+ and git.
+- Python
+- Flask
+- SQLite
+- HTML
+- CSS
+- Git and GitHub
+- Pytest
+- GitHub Actions
 
-```bash
-git clone <your repo URL>
-cd <repo folder>
-python -m venv .venv
-# Windows:  .venv\Scripts\activate
-# Mac/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-flask --app app init-db      # creates the database with sample lots
-flask --app app run --debug  # open http://127.0.0.1:5000
+## Individual Contributions
+
+**Zakavion Shepard – Project Team Leader**
+
+### Story 2 – Vehicle Registration
+
+- Implemented vehicle registration and display functionality.
+- Validated license plate information.
+- Prevented duplicate vehicle registrations.
+- Required user authentication for vehicle registration.
+
+### Story 6 – Manage Parking Lots
+
+- Implemented parking lot creation and update functionality.
+- Managed parking lot capacity and occupancy.
+- Prevented duplicate parking lot names.
+- Restricted parking management functionality to administrators.
+
+### Additional Responsibilities
+
+- Contributed to parking permit application and approval functionality.
+- Managed GitHub branches, pull requests, and version control.
+- Contributed to application testing, debugging, and technical documentation.
+- Coordinated project development and the final presentation.
+
+## Application Architecture
+
+The application follows a layered software architecture that separates HTTP requests, business logic, database operations, and presentation.
+
+```text
+app/
+├── routes/          HTTP request handling
+├── services/        Business logic
+├── repositories/    Database operations
+├── templates/       HTML interfaces
+└── schema.sql       Database schema
+
+tests/               Automated software tests
+docs/                Project documentation
+.github/             CI workflows and templates
+requirements.txt     Python dependencies
+pytest.ini           Testing configuration
 ```
 
-Run the tests:
+Additional architecture documentation is available in `docs/architecture.md`.
+
+## Installation and Setup
+
+### Requirements
+
+- Python 3.12 or later
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/zshepard2/panther-parking-panthercoders.git
+cd panther-parking-panthercoders
+python -m venv .venv
+```
+
+### Activate the Virtual Environment
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Initialize the Database
+
+```bash
+flask --app app init-db
+```
+
+### Run the Application
+
+```bash
+flask --app app run --debug
+```
+
+Open `http://127.0.0.1:5000` in your browser for local development.
+
+## Automated Software Testing
+
+The application utilizes Pytest for automated testing and GitHub Actions for continuous integration.
+
+Run the test suite:
 
 ```bash
 pytest -v
 ```
 
-GitHub Actions runs the same tests on every push and pull request.
-
-## Where things go
-
-```
-app/
-  routes/        HTTP only: read the request, call a service, render a page
-  services/      business rules (no SQL, no Flask request objects)
-  repositories/  all SQL lives here
-  templates/     HTML pages
-  schema.sql     database tables
-tests/           one test per acceptance criterion
-docs/            architecture reference + your change-request note
-.github/         CI workflow, PR template, user-story issue template
-```
-
-Read `docs/architecture.md` before adding code. The starter has two worked examples that follow the rules:
-**Story #1** (register/log in) and **Story #5** (lot status). Copy their pattern: each has a route, a service, a repository and a test file whose tests are named after acceptance criteria.
-
-## How we work
-
-1. Pick an issue from the board and assign yourself.
-2. Make a branch named for it: `git checkout -b 12-issue-citation`
-3. Write the test(s) for the acceptance criteria, then the code. Commit small and often.
-4. Push and open a pull request. Fill in the template, including the AI-use line.
-5. A teammate reviews. Fix what they find. Merge when CI is green.
-6. Nobody pushes to `main` directly.
-
-## New to Flask?
-
-The official tutorial builds an app with the same structure as this one in about two hours:
-https://flask.palletsprojects.com/en/stable/tutorial/
-
-Project Overview
-
-Panther Parking is a web-based parking management application developed for COMP 3322 Software Engineering at Prairie View A&M University.
-
-Individual Contributions
-
-Zakavion Shepard – Team Leader
-
-Story 2 – Vehicle Registration
-
-Register and display vehicles.
-Validate license plates.
-Prevent duplicate registrations.
-Require user authentication.
-Story 6 – Manage Parking Lots
-
-Create and update parking lots.
-Manage parking capacity and occupancy.
-Prevent duplicate parking lot names.
-Restrict management access to administrators.
-Technologies Used
-
-Python
-Flask
-SQLite
-HTML and CSS
-Git and GitHub
-pytest
-GitHub Actions
-Testing Results
-
-Test Category
-
-Results
-
-User Authentication
-
-4/4 Passed
-
-Parking Lot Availability
-
-4/4 Passed
-
-Vehicle Registration
-
-4/4 Passed
-
-Parking Lot Management
-
-4/4 Passed
-
-Total
-
-16/16 Passed
-
-Manual browser testing was also completed successfully.
-
-Pull Requests
-
-PR #2 – Vehicle Registration
-PR #4 – Manage Parking Lots
-Both pull requests received instructor approval to proceed, passed GitHub checks, and were merged into the main branch.
-
-AI Usage
-
-Claude and ChatGPT assisted with code generation, debugging, automated testing, and documentation. I implemented the changes locally, executed tests, verified functionality in the browser, and managed the GitHub workflow.
-
-Project Status
-
-Stories 2 and 6 are implemented, tested, and merged into the main branch. All 16 automated tests passed. Both features are ready for classroom demonstration.
-
-
-
-## Latest Project Update - November 30, 2026
-
-### Completed User Stories
-
-- Story 2: Vehicle Registration
-- Story 3: Apply for Parking Permits
-- Story 4: Approve or Reject Parking Permits
-- Story 6: Manage Parking Lots
-
-### Updated Automated Testing Results
+### Test Results
 
 | Feature | Tests Passed |
 |---|---|
-| Authentication | 4/4 |
-| Parking Availability | 4/4 |
+| User Authentication | 4/4 |
+| Parking Lot Availability | 4/4 |
 | Vehicle Registration | 4/4 |
 | Permit Applications | 5/5 |
 | Permit Approval | 5/5 |
 | Parking Lot Management | 4/4 |
-| Total | 26/26 |
+| **Total** | **26/26** |
 
-All 26 automated tests passed locally.
+**All 26 automated tests passed locally during the documented project testing.**
 
-### Manual Testing
+## Manual Testing
 
-Successfully demonstrated vehicle registration, permit submission, administrator approval, and the updated permit status in the student account.
+Successfully demonstrated:
 
-### Pull Requests
+- Vehicle registration
+- Parking permit submission
+- Administrator permit approval
+- Updated permit status in the student account
 
-- PR #2: Vehicle Registration
-- PR #4: Manage Parking Lots
-- PR #7: Apply for Parking Permits
-- PR #9: Approve Parking Permits
+## Development Workflow
 
-### Current Status
+- GitHub issue tracking
+- Feature branch development
+- Acceptance criteria testing
+- Pull request management
+- Code reviews
+- Continuous integration
+- Technical documentation
 
-All four required user stories are implemented and tested. Story 4 is awaiting instructor approval. The change request is awaiting clarification from the instructor.
+## Pull Requests
 
-### AI Disclosure
+- [PR #2 – Vehicle Registration](https://github.com/zshepard2/panther-parking-panthercoders/pull/2)
+- [PR #4 – Manage Parking Lots](https://github.com/zshepard2/panther-parking-panthercoders/pull/4)
+- [PR #7 – Apply for Parking Permits](https://github.com/zshepard2/panther-parking-panthercoders/pull/7)
+- [PR #9 – Approve Parking Permits](https://github.com/zshepard2/panther-parking-panthercoders/pull/9)
 
-ChatGPT assisted with implementation, automated tests, debugging, and documentation for Stories 3 and 4. I executed the commands and verified the results locally.
+## Technical Skills Demonstrated
 
+- Full-stack software development
+- Relational database integration
+- User authentication and authorization
+- Input validation
+- Layered application architecture
+- Automated software testing
+- Debugging and problem-solving
+- Version control
+- Continuous integration
+- Project leadership
+
+## Project Status
+
+As of the November 30, 2026 project update, all four required user stories were implemented and tested successfully. Story 4 was awaiting instructor approval, and the change request was awaiting instructor clarification.
+
+## AI Disclosure
+
+Claude and ChatGPT assisted with code generation, implementation, debugging, automated testing, and documentation, including work on Stories 3 and 4.
+
+I implemented changes locally, executed commands and tests, verified application functionality, and managed the GitHub development workflow.
+
+## Academic Information
+
+| Category | Details |
+|---|---|
+| University | Prairie View A&M University |
+| Course | COMP 3322 – Software Engineering |
+| Semester | Fall 2026 |
+| Team | PantherCoders |
+| Project Team Leader | Zakavion Shepard |
+
+## Project Team Leader
+
+**Zakavion Shepard**
+
+Computer Science | Cybersecurity Minor | Class of 2028
+
+Aspiring Software and Embedded Systems Engineer
+
+[GitHub Profile](https://github.com/zshepard2)
